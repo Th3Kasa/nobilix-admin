@@ -38,7 +38,7 @@ export default async function UserDetailPage({
   return (
     <>
       <Link
-        href="/users"
+        href="/console/users"
         className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-4" /> Back to players
@@ -51,7 +51,7 @@ export default async function UserDetailPage({
           <div className="flex flex-wrap gap-2">
             {user.fcmToken ? (
               <Link
-                href={`/messaging?uid=${user.uid}`}
+                href={`/console/messaging?uid=${user.uid}`}
                 className={buttonVariants({ variant: "outline" })}
               >
                 <Send className="size-4" /> Push

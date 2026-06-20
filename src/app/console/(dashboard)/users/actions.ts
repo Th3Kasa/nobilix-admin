@@ -44,8 +44,8 @@ export async function updateUserAction(
       target: uid,
       metadata: patch,
     });
-    revalidatePath(`/users/${uid}`);
-    revalidatePath("/users");
+    revalidatePath(`/console/users/${uid}`);
+    revalidatePath("/console/users");
     return { ok: true };
   } catch (e) {
     return { error: e instanceof Error ? e.message : "Update failed." };
@@ -91,7 +91,7 @@ export async function deleteUserAction(
         ...result,
       },
     });
-    revalidatePath("/users");
+    revalidatePath("/console/users");
     return { ok: true };
   } catch (e) {
     return { error: e instanceof Error ? e.message : "Deletion failed." };

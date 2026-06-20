@@ -6,7 +6,7 @@ import type { NextAuthConfig } from "next-auth";
  */
 export const authConfig = {
   pages: {
-    signIn: "/login",
+    signIn: "/console/login",
   },
   session: { strategy: "jwt", maxAge: 60 * 60 * 8 }, // 8-hour admin sessions
   trustHost: true,
@@ -14,19 +14,17 @@ export const authConfig = {
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
       const isAuthRoute =
-        nextUrl.pathname.startsWith("/login") ||
-        nextUrl.pathname.startsWith("/enroll");
-      const isPublicAsset = nextUrl.pathname.startsWith("/_next");
+        nextUrl.pathname.startsWith("/console/login") ||
+        nextUrl.pathname.startsWith("/console/enroll");
 
-      if (isPublicAsset) return true;
       if (isAuthRoute) {
         // Logged-in admins shouldn't sit on the login page.
-        if (isLoggedIn && nextUrl.pathname.startsWith("/login")) {
-          return Response.redirect(new URL("/dashboard", nextUrl));
+        if (isLoggedIn && nextUrl.pathname.startsWith("/console/login")) {
+          return Response.redirect(new URL("/console", nextUrl));
         }
         return true;
       }
-      // Everything else requires a session.
+      // Everything else under the proxy matcher (/console/*) requires a session.
       return isLoggedIn;
     },
   },

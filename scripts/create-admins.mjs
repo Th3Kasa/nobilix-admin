@@ -31,9 +31,9 @@ function resolveServiceAccount() {
 }
 
 const ADMINS = [
-  { email: "contact.basemmorkos@gmail.com", name: "Basem Morkos",   role: "owner" },
-  { email: "abanoubsamy.93@gmail.com",      name: "Abanoub Samy",   role: "admin" },
-  { email: "mrjointadventure@gmail.com",    name: "Joint Adventure", role: "admin" },
+  { email: "contact.basemmorkos@gmail.com", name: "Basem Morkos", role: "admin" },
+  { email: "abanoubsamy.93@gmail.com",      name: "Abanoub Samy", role: "admin" },
+  { email: "mrjointadventure@gmail.com",    name: "Randy Glazer", role: "admin" },
 ];
 
 const app = getApps().length

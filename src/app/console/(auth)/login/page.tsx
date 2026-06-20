@@ -25,7 +25,7 @@ export default function LoginPage() {
         <LoginForm />
         <p className="text-center text-xs text-muted-foreground">
           First time here?{" "}
-          <Link href="/enroll" className="text-primary hover:underline">
+          <Link href="/console/enroll" className="text-primary hover:underline">
             Set up two-factor authentication
           </Link>
         </p>

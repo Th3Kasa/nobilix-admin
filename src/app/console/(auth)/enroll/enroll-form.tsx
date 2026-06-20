@@ -58,7 +58,7 @@ export function EnrollForm() {
           Two-factor authentication is now active. You can sign in with your
           authenticator code.
         </p>
-        <Link href="/login" className={buttonVariants({ className: "w-full" })}>
+        <Link href="/console/login" className={buttonVariants({ className: "w-full" })}>
           Go to sign in
         </Link>
       </div>

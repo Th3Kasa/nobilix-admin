@@ -97,7 +97,7 @@ export async function sendCampaignAction(
         failure: result.failureCount,
       },
     });
-    revalidatePath("/messaging");
+    revalidatePath("/console/messaging");
     return {
       ok: true,
       summary: {

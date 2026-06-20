@@ -16,7 +16,7 @@ export async function login(
       email: String(formData.get("email") ?? ""),
       password: String(formData.get("password") ?? ""),
       totp: String(formData.get("totp") ?? ""),
-      redirectTo: "/dashboard",
+      redirectTo: "/console",
     });
     return {};
   } catch (error) {

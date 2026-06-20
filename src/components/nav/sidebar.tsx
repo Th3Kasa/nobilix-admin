@@ -16,14 +16,14 @@ import {
 import { cn } from "@/lib/utils";
 
 const NAV = [
-  { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
-  { href: "/users", label: "Players", icon: Users },
-  { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
-  { href: "/messaging", label: "Push notifications", icon: Send },
-  { href: "/analytics", label: "Analytics", icon: BarChart3 },
-  { href: "/purchases", label: "Purchases", icon: ShoppingCart },
-  { href: "/exports", label: "Exports", icon: FileDown },
-  { href: "/audit", label: "Audit log", icon: ScrollText },
+  { href: "/console", label: "Overview", icon: LayoutDashboard },
+  { href: "/console/users", label: "Players", icon: Users },
+  { href: "/console/leaderboard", label: "Leaderboard", icon: Trophy },
+  { href: "/console/messaging", label: "Push notifications", icon: Send },
+  { href: "/console/analytics", label: "Analytics", icon: BarChart3 },
+  { href: "/console/purchases", label: "Purchases", icon: ShoppingCart },
+  { href: "/console/exports", label: "Exports", icon: FileDown },
+  { href: "/console/audit", label: "Audit log", icon: ScrollText },
 ] as const;
 
 export function Sidebar() {
@@ -40,7 +40,9 @@ export function Sidebar() {
       <nav className="flex-1 space-y-1 p-3">
         {NAV.map(({ href, label, icon: Icon }) => {
           const active =
-            pathname === href || pathname.startsWith(`${href}/`);
+            href === "/console"
+              ? pathname === "/console"
+              : pathname === href || pathname.startsWith(`${href}/`);
           return (
             <Link
               key={href}

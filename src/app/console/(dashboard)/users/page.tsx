@@ -39,7 +39,7 @@ export default async function UsersPage({
     if (sp.country) p.set("country", sp.country);
     if (sp.guest) p.set("guest", sp.guest);
     p.set("cursor", String(cursor));
-    return `/users?${p.toString()}`;
+    return `/console/users?${p.toString()}`;
   };
 
   return (
@@ -130,7 +130,7 @@ export default async function UsersPage({
                       </td>
                       <td className="px-4 py-3 text-right">
                         <Link
-                          href={`/users/${u.uid}`}
+                          href={`/console/users/${u.uid}`}
                           className="inline-flex items-center text-primary hover:underline"
                         >
                           View <ChevronRight className="size-4" />
